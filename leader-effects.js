@@ -1,0 +1,61 @@
+(function(root){'use strict';
+function extend(r,data){
+ const names=new Map(data.cards.map(c=>[c.name_en,c.id])),id=n=>names.get(n);
+ const run=(g,u,ops)=>g.enqueue(ops,{owner:u.owner,source:u.uid},true);
+ const reg=(n,s)=>r[n]={source:'explicit-leader',events:{},...s};
+ const randomRow=(g,o)=>g.pick(['melee','ranged'].filter(row=>g.state.players[o].rows[row].length<9));
+ reg(122105,{charges:6,order:(g,u)=>g.gainCoins(u.owner,1,u.uid),events:{play:(g,u,p)=>{if(p.owner===u.owner&&g.card(p.id).categories_en.includes('Crime'))g.gainCoins(u.owner,1,u.uid);}}});
+ reg(200055,{charges:2,order:(g,u)=>run(g,u,{kind:'customTarget',side:'enemy',step:'frost'}),steps:{frost:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t){g.moveRow(t,t.row==='melee'?'ranged':'melee');g.weather(t.owner,t.row,'frost',2);}}},events:{play:(g,u,p)=>{const t=g.locate(p.uid)?.u;if(p.owner===u.owner&&t?.zone==='board'&&g.card(t).categories_en.includes('Wild Hunt')&&g.state.players[1-u.owner].weather[t.row].frost)g.boost(t,1,u.uid);}}});
+ reg(200159,{requires:[113320],order:(g,u)=>g.spawn(113320,u.owner,null,true),events:{play:(g,u,p)=>{if(p.owner===u.owner&&g.card(p.id).categories_en.includes('Alchemy'))run(g,u,{kind:'heal',side:'allied',random:true,manual:false,amount:1});}}});
+ reg(200160,{charges:2,order:(g,u)=>run(g,u,{kind:'damage',side:'enemy',amount:3}),events:{damaged:(g,u,p)=>{if(p.owner!==u.owner&&p.becameDamaged)for(const x of g.state.players[u.owner].hand)if(g.card(x).categories_en.some(c=>['Pirate','Ship'].includes(c)))x.armor++;}}});
+ reg(200163,{charges:4,order:(g,u)=>{u.counters.targets=[];run(g,u,{kind:'customTarget',side:'allied',count:2,step:'formation'});},steps:{formation:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(!t)return;g.boost(t,1,u.uid);if(g.card(t).categories_en.includes('Soldier'))t.armor++;u.counters.targets.push(t.uid);if(u.counters.targets.length===2){const [a,b]=u.counters.targets.map(uid=>g.locate(uid));if(a?.list&&b?.list){a.list[a.i]=b.u;b.list[b.i]=a.u;[a.u.row,b.u.row]=[b.u.row,a.u.row];}}}}});
+ reg(200164,{requires:[202707],order:(g,u)=>g.spawn(202707,u.owner,null,true)});
+ reg(200165,{symbiosis:1,charges:3,order:(g,u)=>run(g,u,{kind:'status',side:'allied',status:'vitality',amount:2})});
+ reg(200166,{charges:3,requires:[202273],order:(g,u)=>run(g,u,[{kind:'damage',side:'any',amount:1},...(u.charges===0?[{kind:'spawn',id:202273,play:true}]:[])])});
+ reg(200167,{charges:3,order:(g,u)=>run(g,u,{kind:'customTarget',side:'any',step:'move'}),steps:{move:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(!t)return;g.moveRow(t,t.row==='melee'?'ranged':'melee');if(t.owner===u.owner)g.boost(t,3,u.uid);else g.damage(t,1,u.uid);}}});
+ reg(200170,{order:(g,u)=>run(g,u,{kind:'customTarget',side:'allied',bronze:true,category:'Soldier',step:'copy'}),steps:{copy:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t){g.boost(t,3,u.uid);g.spawn(t.id,u.owner,t.row,false,{boost:3});}}}});
+ reg(201580,{requires:[203143],order:(g,u)=>g.spawn(203143,u.owner,null,true),events:{boost:(g,u,p)=>{if(g.state.active===u.owner&&p.owner!==u.owner&&u.counters.boostGroup!==p.group){u.counters.boostGroup=p.group;run(g,u,{kind:'boost',side:'allied',random:true,manual:false,amount:1});}}}});
+ reg(201589,{charges:3,order:(g,u)=>run(g,u,{kind:'boost',zone:'hand',side:'allied',count:4,amount:1})});
+ reg(201597,{charges:2,requires:[202181],order:(g,u)=>run(g,u,{kind:'selectRow',targetOwner:1-u.owner,noCapacity:true,next:{kind:'custom',uid:u.uid,step:'rain'}}),steps:{rain:(g,u,op)=>{g.weather(1-u.owner,op.row,'rain',2);g.spawn(202181,u.owner,op.row,false);}}});
+ reg(201743,{charges:5,requires:[132304],order:(g,u)=>g.spawn(132304,u.owner),events:{play:(g,u,p)=>{if(p.owner===u.owner&&g.card(p.id).categories_en.includes('Organic')){const row=randomRow(g,u.owner);if(row)g.spawn(132304,u.owner,row);}}}});
+ reg(202116,{order:(g,u)=>{u.counters.graceBefore=g.state.graceSerial||0;run(g,u,[{kind:'boost',side:'allied',amount:u.counters.boost??5},{kind:'custom',uid:u.uid,step:'grace'}]);},steps:{grace:(g,u)=>{if((g.state.graceSerial||0)>u.counters.graceBefore){u.orderUsed=false;u.charges=1;u.counters.boost=Math.max(0,(u.counters.boost??5)-1);}}}});
+ reg(202117,{requires:[202183],order:(g,u)=>g.spawn(202183,u.owner),events:{turnStart:(g,u,p)=>{if(p.owner===u.owner&&!g.units(u.owner).some(x=>x.id===202183)){u.orderUsed=false;u.charges=1;}}}});
+ reg(202118,{order:(g,u)=>{const tactics=g.state.players[u.owner].startingDeck.filter(cid=>g.card(cid).categories_en.includes('Tactic')).length;run(g,u,{kind:'seize',side:'enemy',maxPower:3+Math.floor(tactics/4)});}});
+ reg(202119,{charges:3,requires:[202181,202182],order:(g,u)=>run(g,u,[{kind:'selectRow',targetOwner:1-u.owner,next:{kind:'custom',uid:u.uid,step:'siren'}},...(u.charges===0?[{kind:'spawn',id:202182,play:true}]:[])]),steps:{siren:(g,u,op)=>{const t=g.spawn(202181,1-u.owner,op.row,false);if(t)g.damage(t,1,u.uid);}}});
+ reg(202148,{charges:3,requires:[202654],order:(g,u)=>run(g,u,{kind:'selectRow',next:{kind:'custom',uid:u.uid,step:'supply'}}),steps:{supply:(g,u,op)=>{g.spawn(202654,u.owner,op.row,false);for(const t of g.state.players[u.owner].rows[op.row])if(g.card(t).faction_id!==0)g.reduceCooldown(t,1);}}});
+ reg(202186,{order:(g,u)=>run(g,u,{kind:'create',idFilter:g.state.players[1-u.owner].hand.map(x=>x.id),includeTokens:true,play:true})});
+ reg(202187,{charges:2,requires:[202654],order:(g,u)=>run(g,u,[{kind:'tutor',zone:'deck',type:0,where:'notNeutral',draw:true,temporaryOverflow:true},{kind:'shuffle',zone:'hand',type:0},{kind:'spawn',id:202654,row:'melee'}])});
+ reg(202188,{requires:[202705],order:(g,u)=>g.spawn(202705,u.owner,null,true)});
+ reg(202189,{charges:5,requires:[202289],order:(g,u)=>run(g,u,[{kind:'damage',side:'allied',amount:1},...(u.charges===0?[{kind:'spawn',id:202289,row:randomRow(g,u.owner)}]:[])])});
+ reg(202303,{order:(g,u)=>run(g,u,{kind:'damage',side:'enemy',amount:u.counters.damage??6,after:{kind:'custom',uid:u.uid,step:'profit'}}),steps:{profit:(g,u,op)=>g.gainCoins(u.owner,op.excess||0,u.uid)},events:{destroyed:(g,u,p)=>{if(p.owner!==u.owner&&p.bounty){if(u.orderUsed){u.orderUsed=false;u.charges=1;u.counters.damage=1;}else u.counters.damage=(u.counters.damage??6)+1;}}}});
+ reg(202328,{charges:4,tributeDiscount:1,order:(g,u)=>g.gainCoins(u.owner,2,u.uid)});
+ reg(202373,{order:(g,u)=>{const excess=g.state.players[u.owner].coins;g.gainCoins(u.owner,9,u.uid);if(excess)run(g,u,{kind:'boost',side:'allied',amount:excess});},events:{coins:(g,u,p)=>{const t=g.locate(p.source)?.u;if(p.owner===u.owner&&p.excess>0&&t?.zone==='board'&&t.owner===u.owner&&g.card(t).type_id===4)g.boost(t,p.excess,u.uid);}}});
+ reg(202390,{charges:2,requires:[202341],order:(g,u)=>g.spawn(202341,u.owner)});
+ reg(202572,{charges:2,requires:[132313],order:(g,u)=>run(g,u,{kind:'customTarget',side:'allied',step:'consume'}),steps:{consume:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t){const row=t.row,power=t.power;g.destroy(t,u.uid);g.spawn(132313,u.owner,row,false,{boost:power});}}}});
+ reg(202573,{order:(g,u)=>run(g,u,{kind:'customTarget',side:'enemy',step:'imposter'}),steps:{imposter:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t){g.status(t,'lock');const count=g.state.players[t.owner].rows[t.row].filter(x=>g.card(x).type_id===4&&Object.values(x.status).some(Boolean)).length;g.spawn(t.id,u.owner,t.row,false,{boost:count});}}},events:{play:(g,u,p)=>{const t=g.locate(p.uid)?.u;if(p.owner===u.owner&&t?.owner===u.owner&&t.zone==='board'&&g.card(t).categories_en.includes('Aristocrat')){const statuses=new Set(g.units(1-u.owner).flatMap(x=>Object.keys(x.status).filter(k=>x.status[k])));if(statuses.size>=4)g.boost(t,1,u.uid);}}}});
+ reg(202574,{charges:3,requires:[202161],order:(g,u)=>{const last=u.charges===0&&!u.counters.scytheSpawned;if(last)u.counters.scytheSpawned=true;run(g,u,[{kind:'boost',side:'allied',amount:1},...(last?[{kind:'spawn',id:202161,play:true}]:[])]);}});
+ reg(202575,{requires:[202473],setup:(g,u)=>{for(const x of [...g.state.players[u.owner].hand,...g.state.players[u.owner].deck])if(g.card(x).categories_en.includes('Dwarf'))x.armor++;},order:(g,u)=>g.spawn(202473,u.owner,null,true)});
+ reg(202576,{order:(g,u)=>run(g,u,{kind:'customTarget',zone:'deck',side:'allied',where:'notNeutral',step:'glory'}),steps:{glory:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t){const power=t.power;g.transfer(t,u.owner,'grave');run(g,u,{kind:'damage',side:'enemy',amount:power});}}}});
+ reg(202577,{hoardDiscount:2,order:(g,u)=>g.gainCoins(u.owner,3,u.uid),events:{roundStart:(g,u,p)=>{if(p.owner===u.owner){u.orderUsed=false;u.charges=1;}}}});
+ // Associated cards required by leader abilities.
+ reg(202273,{deploy:(g,u,p)=>g.enqueue({kind:'damage',side:'enemy',amount:2,after:{kind:'custom',uid:u.uid,step:'deathblow'}},{owner:p.actor??u.owner,source:u.uid},true),steps:{deathblow:(g,u,op)=>{if(op.destroyed)for(const x of g.state.players[u.owner].deck.filter(x=>x.id===u.id))g.deploy(x,u.owner,u.row,false);}}});
+ reg(202707,{statuses:['doomed'],deploy:(g,u)=>{const max=Math.min(3,g.state.players[u.owner].deck.length);run(g,u,{kind:'choice',choices:Array.from({length:max+1},(_,n)=>({label:'抽取 '+n+' 张并放回 '+n+' 张',ops:n?[{kind:'draw',amount:n,allowOverflow:true},{kind:'topdeck',zone:'hand',type:0,count:n}]:[]}))});}});
+ reg(202182,{statuses:['doomed'],requires:[202181],deploy:(g,u)=>{const t=g.spawn(202181,1-u.owner,u.row,false);if(t)g.damage(t,1,u.uid);}});
+ reg(202161,{deploy:(g,u)=>g.boost(u,g.state.players[u.owner].rows[u.row].filter(t=>g.card(t).type_id===4&&t.power>t.base).length,u.uid)});
+ reg(202473,{deploy:(g,u,p)=>g.enqueue({kind:'customTarget',side:'allied',step:'temper'},{owner:p.actor??u.owner,source:u.uid},true),steps:{temper:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t){g.boost(t,5,u.uid);if(g.card(t).categories_en.includes('Dwarf'))t.armor+=2;}}}});
+ reg(203143,{deploy:(g,u,p)=>g.enqueue([{kind:'boost',side:'enemy',amount:3},{kind:'boost',side:'allied',amount:9}],{owner:p.actor??u.owner,source:u.uid},true)});
+ reg(201620,{statuses:['resilient','shield'],grace:12,graceEffect:(g,u)=>g.status(u,'resilient')});
+ // All thirteen official stratagems use the same target/queue contract as leaders.
+ reg(202497,{order:(g,u)=>run(g,u,{kind:'sequence',zone:'hand',side:'allied',ops:[{kind:'boost',amount:3},{kind:'armor',amount:2}]})});
+ reg(202498,{order:(g,u)=>run(g,u,[{kind:'tutor',zone:'deck',type:0,draw:true,temporaryOverflow:true},{kind:'bottomdeck',zone:'hand',type:0}])});
+ reg(202500,{order:(g,u)=>run(g,u,{kind:'sequence',side:'enemy',ops:[{kind:'damage',amount:3},{kind:'status',status:'bleeding',amount:2}]})});
+ reg(202501,{requires:[id('Lamp Djinn')],order:(g,u)=>g.spawn(id('Lamp Djinn'),u.owner,'melee',false)});
+ reg(202502,{order:(g,u)=>run(g,u,{kind:'sequence',side:'allied',ops:[{kind:'boost',amount:4},{kind:'status',status:'shield'}]})});
+ reg(202512,{requires:[id('Crow')],order:(g,u)=>run(g,u,[{kind:'draw',amount:1,allowOverflow:true},{kind:'discard',zone:'hand',type:0},{kind:'spawnMany',id:id('Crow'),count:2,row:'melee'}])});
+ reg(202522,{order:(g,u)=>run(g,u,{kind:'customTarget',side:'allied',keyword:'deathwish',step:'deathwish'}),steps:{deathwish:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t&&!t.locked)g.hook(t,'deathwish',{owner:t.owner,row:t.row,power:t.power,id:t.id,uid:t.uid});}}});
+ reg(142401,{requires:[202184],deploy:(g,u)=>g.spawn(u.id,u.owner,u.row==='melee'?'ranged':'melee',false),order:(g,u)=>run(g,u,{kind:'transform',side:'allied',category:'Elf',id:202184})});
+ for(let pass=0;pass<10;pass++)for(const spec of Object.values(r)){if(spec.unavailableDependency&&spec.requires?.every(cid=>r[cid]&&!r[cid].partialPool)){spec.partialPool=false;delete spec.unavailableDependency;}if(spec.requires?.some(cid=>!r[cid]||r[cid].partialPool)){spec.partialPool=true;spec.unavailableDependency=true;}}
+ return r;
+}
+const api={extend};if(typeof module!=='undefined')module.exports=api;root.ModernLeaderEffects=api;
+})(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,32 @@
+(function(root){'use strict';
+function extend(r,data){const M=root.ModernMechanics||(typeof require==='function'?require('./mechanics.js'):null),q=(g,u,ops,owner=u.owner)=>g.enqueue(ops,{owner,source:u.uid},true);
+ const R=(id,s,pas=[])=>{s={source:'explicit-series3',events:{},...s};for(const p of pas)M.passive(s,...(Array.isArray(p)?p:[p]));r[id]=s;};
+ const A=(id,hook,ops,s={},pas=[])=>R(id,{...s,[hook]:(g,u,p)=>q(g,u,typeof ops==='function'?ops(g,u,p):ops,p.actor??u.owner)},pas);
+ const T=(id,hook,filter,fn,s={},pas=[])=>R(id,{...s,[hook]:(g,u,p)=>q(g,u,{kind:'customTarget',...filter,step:'target'},p.actor??u.owner),steps:{...s.steps,target:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t)fn(g,u,t,op);}}},pas);
+ const end=(id,fn,s={},pas=[])=>R(id,{...s,events:{...s.events,turnEnd:(g,u,p)=>{if(p.owner===u.owner)fn(g,u);}}},pas);
+ A(122309,'deploy',(g,u)=>({kind:u.row==='melee'?'cooldown':'boost',side:'allied',amount:1}),{order:(g,u)=>q(g,u,{kind:'customTarget',side:'allied',step:'zeal'}),steps:{zeal:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t)t.ready=true;}}});
+ A(122316,'order',(g,u)=>({kind:'boost',side:'allied',amount:2*g.state.players[u.owner].leader.charges}),{},['Formation']);
+ A(122318,'order',{kind:'cooldown',side:'allied',amount:1},{listenFrom:['hand'],events:{play:(g,u,p)=>{if(u.zone!=='hand'||p.owner!==u.owner||!g.card(p.id).categories_en.includes('Siege Engine'))return;const t=g.locate(p.uid);if(t?.zone==='board'&&g.deploy(u,u.owner,t.u.row,false,t.i))g.draw(u.owner,1);}}});
+ R(202154,{order:(g,u)=>q(g,u,{kind:'damage',side:'enemy',amount:2,after:{kind:'custom',uid:u.uid,step:'deathblow',inspired:g.condition('inspired',u),row:u.row}}),steps:{deathblow:(g,u,op)=>{if(op.destroyed||op.inspired)for(const t of g.units(u.owner).filter(x=>x.row===op.row))g.reduceCooldown(t,1);}}});
+ for(const cid of [202155,202256])A(cid,'order',{kind:'damage',side:'any',amount:1},{charges:1,events:{play:(g,u,p)=>{if(p.owner!==u.owner||p.uid===u.uid)return;const c=g.card(p.id);if(cid===202155?!!r[c.id]?.order:c.categories_en.some(k=>['Mage','Spell'].includes(k))){u.charges++;u.orderUsed=false;}}}});
+ R(202261,{cooldown:2,order:(g,u)=>{const offer=g.shuffle(g.state.players[u.owner].deck.slice()).slice(0,3);if(offer.length)q(g,u,{kind:'choice',choices:[...offer.map(t=>({label:g.card(t).display_name,previewId:t.id,ops:[{kind:'topdeck',targets:[t.uid]}]})),{label:'不移动卡牌',ops:[]}]});}},['Formation']);
+ end(202422,(g,u)=>{if(u.armor>0){u.charges++;u.orderUsed=false;}},{charges:1,orderRows:['ranged'],order:(g,u)=>q(g,u,{kind:'damage',side:'enemy',amount:1})},['Zeal']);
+ end(202510,(g,u)=>{if(g.condition('crew',u))u.armor++;},{cooldown:3,orderRows:['ranged'],order:(g,u)=>q(g,u,{kind:'damage',side:'enemy',amount:2})},['Resupply']);
+ R(202650,{cooldown:2,requires:[202654],order:(g,u)=>{if(g.condition('crew',u))u.cooldown=1;g.spawn(202654,u.owner,u.row,false);}},['Resupply']);
+ end(202651,(g,u)=>{if(!u.orderUsed)g.boost(u,1,u.uid);},{order:(g,u)=>q(g,u,{kind:'move',side:'enemy'})},['Veil']);
+ end(202826,(g,u)=>{if(g.condition('adrenaline',u,3)){q(g,u,[{kind:'damage',side:'enemy',random:true,manual:false,amount:3},{kind:'status',target:'self',status:'lock'}]);}},{cooldown:1,orderRows:['melee'],order:(g,u)=>q(g,u,{kind:'damage',side:'enemy',amount:1})});
+ R(202828,{deploy:(g,u)=>q(g,u,{kind:'selectRow',targetOwner:1-u.owner,noCapacity:true,next:{kind:'custom',uid:u.uid,step:'count'}}),order:(g,u)=>q(g,u,{kind:'customTarget',side:'allied',excludeSelf:true,step:'transfer'}),steps:{count:(g,u,op)=>g.boost(u,g.units(1-u.owner).filter(t=>t.row===op.row).length,u.uid),transfer:(g,u,op)=>{const t=g.locate(op.targetUid)?.u;if(t){const n=Math.max(0,u.power-u.base);g.setPower(u,u.base,u.uid);g.boost(t,n,u.uid);}}}},['Formation']);
+ A(202829,'order',{kind:'transform',side:'allied',category:'Witcher',id:202829}, {},['Shield']);
+ R(203051,{deploy:(g,u)=>{const p=g.state.players[u.owner].maxPatience||{};if(p[202920]>=4&&p[202992]>=4)u.ready=true;},order:(g,u)=>{const p=g.state.players[u.owner].maxPatience||{};q(g,u,u.row==='melee'?{kind:'damage',side:'enemy',amount:p[202920]||0}:{kind:'boost',side:'allied',amount:p[202992]||0});}});
+ R(203079,{order:(g,u)=>{const p=g.state.players[u.owner];p.nextUnitBonuses??=[];p.nextUnitBonuses.push({amount:2,knightInfusion:true,source:u.uid});}});
+ R(203117,{charges:0,deploy:(g,u)=>{u.charges+=1+(u.permanent?.extraCharges||0);u.orderUsed=false;if(g.condition('inspired',u))u.ready=true;},deckReturn:(g,u)=>{u.permanent??={};u.permanent.extraCharges=(u.permanent.extraCharges||0)+2;},order:(g,u)=>q(g,u,{kind:'boost',side:'allied',amount:1}),events:{boost:(g,u,p)=>{if(p.uid===u.uid&&g.condition('inspired',u))u.ready=true;}}},['Veil']);
+ end(203156,(g,u)=>{if(u.row==='melee'&&g.condition('bonded',u))q(g,u,{kind:'damage',side:'enemy',highest:true,manual:false,amount:1});},{order:(g,u)=>{const power=Math.max(0,u.base-1),t=g.spawn(u.id,u.owner,u.row,false,{power,basePower:power});if(t&&power===0)g.destroy(t,u.uid);}});
+ T(203157,'order',{side:'allied',bronze:true,category:'Soldier',excludeIds:[203157]},(g,u,t)=>q(g,u,{kind:'spawn',id:t.id,play:true}));
+ A(203224,'order',{kind:'purify',side:'allied'},{listenFrom:['deck'],events:{status:(g,u,p)=>{if(u.zone!=='deck'||p.owner!==u.owner||g.units(u.owner).some(t=>t.id===u.id))return;const target=g.locate(p.uid)?.u;if(target?.zone==='board'&&g.card(target).type_id===4)g.deploy(u,u.owner,target.row,false);}}},['Zeal']);
+ // Flotsam is enabled only after its complete official bronze Order pool exists.
+ const flotsamPool=data.cards.filter(c=>c.constructible&&c.faction_id===3&&c.type_id===4&&c.group==='铜卡'&&/\bOrder(?:\s*\([^)]*\))?:/.test(c.effect_en)).map(c=>c.id);
+ r[203260].requires=flotsamPool;r[203260].unavailableDependency=true;
+ return r;
+}
+const api={extend};if(typeof module!=='undefined')module.exports=api;root.ModernEffectSeries3=api;
+})(typeof window!=='undefined'?window:globalThis);

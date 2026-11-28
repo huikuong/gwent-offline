@@ -1,0 +1,15 @@
+酒馆大厅背景：使用内置图像生成工具新生成，2026-11-14。
+画面提示：中世纪木石酒馆，右侧壁炉与烛火，左侧留暗部菜单空间，前景牌桌与酒杯，写实手绘奇幻氛围，无文字、标志和现代物品。
+菜单图标、卡框、数值盾徽与花纹：本项目原创 SVG。
+字体：Cinzel Decorative Bold、Ma Shan Zheng；来源及开放授权见 assets/fonts 中的 OFL 文件。
+领袖图像：沿用官网为每个领袖能力提供的 preview_img_path 与 ability_img_path，无人物立绘替代或重新绑定。
+
+完整生成提示词（内置图像生成工具，未使用 API/CLI）：
+Use case: stylized-concept. Asset type: full-screen background painting for a Chinese medieval dark-fantasy card game's tavern main menu. Create a richly textured, atmospheric, believable medieval roadside tavern interior at night, widescreen cinematic 16:9 composition. Dark oak beams, rough plaster, weathered timber furniture, a warm stone fireplace on the right, candles and softly glowing lanterns, a few distant out-of-focus patrons, subtle smoky depth. A beautifully worn wooden gaming table is visible in the lower right foreground with a small stack of unmarked playing cards, a tankard and a candle. Keep the left 40 percent quiet, deep and shadowed, with restrained detail and sufficient negative space for a vertical menu to be overlaid by real UI. The center and right are welcoming and detailed, lit with warm amber candlelight, muted moss green and brown shadows. High quality hand-painted realistic fantasy game environment art, old European tavern, tactile wood and stone, atmospheric perspective, sophisticated and grounded. The scene must be usable behind actual interface text. No words, lettering, numbers, typography, signs with writing, emblems, logos, borders, UI elements, watermarks, modern objects, oversaturated colors or cartoon styling.
+
+背景成品：assets/ui/tavern-hall.png
+原创装饰：assets/ui/menu-battle.svg、menu-cards.svg、menu-quill.svg、ornament-rule.svg、card-trim.svg、stat-seal.svg
+字体来源：https://github.com/google/fonts/tree/main/ofl/cinzeldecorative
+字体来源：https://github.com/google/fonts/tree/main/ofl/mashanzheng
+
+卡面追加装饰：card-frame-gold.svg（金色双层饰角框）、card-frame-bronze.svg（铜色铆钉框）、type-special.svg（卷轴）、type-artifact.svg（圣杯）、type-stratagem.svg（战旗）、type-leader.svg（王冠）、type-card.svg（卡片），均为本项目原创 SVG。

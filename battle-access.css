@@ -1,0 +1,11 @@
+.identity-ability,.identity-stratagem{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:2px 5px;color:inherit;min-width:0}
+.identity-ability:hover,.identity-stratagem:hover{background:#c3a66822}
+.identity-ability img{width:34px;height:34px;object-fit:contain;flex:none}
+.identity-stratagem img{width:25px;height:35px;object-fit:cover;border:1px solid #a68b54;flex:none}
+.identity-stratagem span{font-size:12px;color:#dac493}
+.player-identity{flex-wrap:wrap;gap:5px}
+.identity-ability span{overflow:hidden;text-overflow:ellipsis;max-width:200px;white-space:nowrap}
+.empty-zone{padding:30px 15px;min-width:280px;text-align:center;color:#bfb396}
+.zone-back{margin-left:12px}
+#card-effect-tooltip .card-effect-glossary{margin-top:12px;padding-top:10px;border-top:1px solid #a78b4e66;font:13px/1.7 'Microsoft YaHei',sans-serif;color:#d6c59e;white-space:normal}
+@media(max-width:850px){.identity-ability img{width:26px;height:26px}.identity-ability span{max-width:125px}.identity-stratagem span{display:none}}

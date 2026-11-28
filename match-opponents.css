@@ -1,0 +1,18 @@
+.match-confirm{display:block;min-width:0}
+.match-player-heading,.opponent-heading{display:flex;align-items:center;gap:14px;text-align:left}
+.match-player-heading>div,.opponent-heading>div{min-width:0}
+.match-confirm .match-leader-art{width:66px;height:95px;flex:none;margin:0;grid-row:auto}
+.match-confirm h3{font-size:25px;line-height:1.2;margin:7px 0}
+.match-confirm .chosen-deck-name{border:0;padding:0;margin:0;font-size:15px;color:#c4b58f;overflow-wrap:anywhere}
+.match-confirm .effect{font-size:12px;max-height:130px;overflow:auto;margin-top:12px}
+.match-opponent{border-top:1px solid #8e794466;padding-top:18px;margin-top:20px;text-align:left}
+.match-opponent .field-label{display:block;margin:0 0 8px}
+.match-opponent select{width:100%;min-width:0;max-width:100%;font-size:17px}
+.match-opponent optgroup{font-family:'Microsoft YaHei',sans-serif}
+.opponent-preview{margin-top:15px}
+.opponent-heading img{width:48px;height:48px;object-fit:contain;flex:none}
+.opponent-heading h4{font:23px/1.25 TavernScript,'KaiTi',serif;color:#e8d5a4;margin:5px 0}
+.opponent-heading p{font:14px/1.6 TavernScript,'KaiTi',serif;color:#b8a77d;margin:5px 0}
+.match-confirm>button:first-of-type{margin-top:20px}
+@media(min-width:851px){.match-confirm{max-height:calc(100svh - 40px);overflow:auto;scrollbar-color:#9e824f #15201a}}
+@media(max-width:850px){.match-confirm{grid-row:1}.match-player-heading{gap:18px}.match-confirm .effect{max-height:130px}.match-confirm>button{margin-top:10px}.match-confirm .empty-selection{padding:8px 0}.match-confirm .empty-selection img{display:none}}

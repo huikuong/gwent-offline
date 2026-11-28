@@ -1,0 +1,35 @@
+/* Distinct metalwork: gilded, cut-corner filigree versus plain riveted copper. */
+.card.gold:before{background-image:url('assets/ui/card-frame-gold.svg');filter:none}
+.card.bronze:before{background-image:url('assets/ui/card-frame-bronze.svg');filter:none}
+.detail-art.gold,.detail-art.bronze{width:fit-content;max-width:100%;height:fit-content;align-self:start;position:relative}
+.detail-art.gold img,.detail-art.bronze img{border:0}
+.detail-art.gold:after,.detail-art.bronze:after{content:'';position:absolute;inset:0;background-position:0 0;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+.detail-art.gold:after{background-image:url('assets/ui/card-frame-gold.svg')}
+.detail-art.bronze:after{background-image:url('assets/ui/card-frame-bronze.svg')}
+.representatives img.gold,.deck-row img.gold{border-color:#e7c875}
+.representatives img.bronze,.deck-row img.bronze{border-color:#ab7352}
+@media(max-width:620px){.detail-art.gold,.detail-art.bronze{margin-left:auto;margin-right:auto}}
+
+/* Do not let the general button:hover shorthand reset a card's image sizing. */
+.card,.card:hover{
+ background-color:#20231b;
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ border:0;
+ transform:none;
+ scale:none;
+ transition:none;
+}
+.card-grid .card:hover{filter:none;transform:none;scale:none;box-shadow:0 7px 14px #0008}
+.hand .card:hover{box-shadow:0 5px 8px #0008}
+/* A selected hand card retains its selection feedback, independent of hover. */
+.hand .card.selected,.hand .card.selected:hover{transform:translateY(-5px);outline:3px solid #ebcc85}
+.choice.selected,.choice.selected:hover{outline:3px solid #e6c785;outline-offset:4px}
+.card:focus-visible{outline:2px solid #f1d99e;outline-offset:3px}
+
+/* Vector symbols are centered inside the existing metal shield. */
+.card .power.type-badge,.card.leader-card .power.type-badge{display:grid;place-items:center}
+.card .power.type-badge .type-icon{display:block;width:65%;height:65%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 1px #000b)}
+.choice-grid .card .power.type-badge .type-icon{width:69%;height:69%}
+.hand .card .power.type-badge .type-icon,.board-piece .card .power.type-badge .type-icon{width:72%;height:72%}

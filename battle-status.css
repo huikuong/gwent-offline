@@ -1,0 +1,24 @@
+/* Small bronze seals keep status symbols readable over detailed illustrations. */
+.card .status{z-index:4;gap:3px;pointer-events:none;align-content:flex-start}
+.card .status .status-icon{
+ --status-ink:#151c17;position:relative;display:inline-grid;place-items:center;flex:0 0 23px;
+ width:23px;height:23px;padding:3px;box-sizing:border-box;border-radius:50%;
+ border:1px solid #c7aa6c;background:radial-gradient(circle at 40% 25%,#3f4535,#141d17 75%);
+ color:#f6e8c3;box-shadow:0 1px 3px #000c,inset 0 0 0 1px #5a5437;
+ pointer-events:auto;cursor:help;font-family:'Microsoft YaHei',sans-serif;
+}
+.card .status .status-icon svg{display:block;width:100%;height:100%;fill:currentColor;overflow:visible;pointer-events:none}
+.status-icon .icon-line{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.status-icon .icon-cut{fill:var(--status-ink)}
+.status-icon .icon-cut-line{stroke:var(--status-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card .status .status-count{position:absolute;right:-3px;bottom:-3px;min-width:11px;height:12px;padding:0 2px;display:grid;place-items:center;border-radius:5px;border:1px solid #9a8250;background:#0b130f;color:#fff4d5;font:700 9px/1 'Microsoft YaHei',sans-serif;pointer-events:none}
+.card .status .status-icon.status-bleeding,.card .status .status-icon.status-rupture{color:#ffb4a7}
+.card .status .status-icon.status-vitality{color:#bbe5a1}
+.card .status .status-icon.status-poison{color:#d6e89e}
+.board-piece .card .status{top:35px;left:3px;right:3px;gap:2px}
+.board-piece .card .status .status-icon{flex-basis:18px;width:18px;height:18px;padding:2px}
+.board-piece .card .status .status-count{min-width:9px;height:10px;font-size:8px;right:-2px;bottom:-2px;padding:0 1px}
+.hand .card .status{gap:3px}
+.hand .card .status .status-icon{flex-basis:20px;width:20px;height:20px;padding:2px}
+.card .power.power-boosted{color:#77ec94;text-shadow:0 1px 2px #051b09,0 0 6px #195c29}
+.card .power.power-damaged{color:#ff8b7d;text-shadow:0 1px 2px #290705,0 0 6px #601b15}

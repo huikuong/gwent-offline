@@ -1,0 +1,16 @@
+#card-effect-tooltip{
+ position:fixed;z-index:10001;width:360px;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);
+ box-sizing:border-box;padding:17px 20px 19px;overflow:auto;pointer-events:none;
+ color:#eddfbc;background:linear-gradient(130deg,#2d3b2f,#14251c);border:1px solid #c4a36a;border-radius:2px;
+ box-shadow:inset 0 0 0 3px #1a231a,inset 0 0 0 4px #a68a4b44,0 8px 32px #000b;
+ text-align:left;letter-spacing:0;overflow-wrap:anywhere;
+}
+#card-effect-tooltip[hidden]{display:none!important}
+#card-effect-tooltip strong{display:block;font:25px/1.25 TavernScript,'KaiTi',serif;color:#f1d496;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #b79c5d4a}
+#card-effect-tooltip p{margin:0;font:14px/1.8 'Microsoft YaHei',sans-serif;white-space:pre-wrap}
+@media(max-width:620px),(max-height:480px){
+ #card-effect-tooltip{padding:12px 15px}
+ #card-effect-tooltip strong{font-size:22px;padding-bottom:7px;margin-bottom:7px}
+ #card-effect-tooltip p{font-size:13px;line-height:1.65}
+}
+@media(max-height:400px){#card-effect-tooltip p{font-size:12px;line-height:1.5}}

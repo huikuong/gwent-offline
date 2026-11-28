@@ -1,0 +1,20 @@
+/* Ability emblems retain their full silhouette instead of being cropped as portraits. */
+.card.ability-card,.card.ability-card:hover{
+ background-color:#171713;
+ background-size:88% auto;
+ background-position:center 38%;
+ background-repeat:no-repeat;
+}
+.card.ability-card .card-caption{right:13px}
+.detail-art.ability-art{width:100%;aspect-ratio:376/540;background:radial-gradient(ellipse at center,#353020,#141613 75%);display:grid;place-items:center}
+.detail-art.ability-art img{width:88%;max-width:100%;height:auto;object-fit:contain;margin:auto}
+.related-cards{margin-top:25px;padding-top:18px;border-top:1px solid #8b764644}
+.related-cards h3{font:22px TavernScript,'KaiTi',serif;color:#dfc58b;margin-bottom:12px}
+.related-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.related-card-list button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px;min-width:0;background:#141a16;border-color:#65563c}
+.related-card-list button:hover{background:#2b2e21;border-color:#d4b770}
+.related-card-list img{width:38px;height:54px;object-fit:cover;flex-shrink:0;border:1px solid #756340}
+.related-card-list img.ability-thumbnail{object-fit:contain;background:#171713}
+.related-card-list span{min-width:0;font-size:13px;line-height:1.45}
+.related-card-list small{display:block;font-size:11px;color:#b4aa8c;margin-top:3px}
+@media(max-width:620px){.detail-art.ability-art{width:180px}.related-card-list{grid-template-columns:1fr}}

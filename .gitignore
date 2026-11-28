@@ -1,0 +1,27 @@
+# Local decks, matches and the launcher's browser profile
+userdata/
+**/userdata/
+
+# Local tooling and private configuration
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+__pycache__/
+*.log
+*.tmp
+*.bak
+*.dmp
+*.pdb
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Development output and archives
+revisions/
+test-results/
+playwright-report/
+*.zip
+*.7z
+*.flac

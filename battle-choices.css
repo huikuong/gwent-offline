@@ -1,0 +1,13 @@
+#choices [data-pick]{position:relative}
+#choices [data-pick].selected,#choices [data-pick].selected:hover{outline:3px solid #f2d78e;outline-offset:4px;box-shadow:0 0 0 7px #ac802b40,0 0 24px #d2aa4955;transform:none;filter:none}
+#choices [data-pick].selected:not(.card){background:linear-gradient(#5d5434,#343b27);color:#fff0bc}
+.choice-check{position:absolute;right:9px;top:9px;z-index:6;min-width:28px;padding:4px 7px;border:1px solid #f4de9b;border-radius:50%;background:#344426;color:#fff3bd;font:bold 18px/1.25 Georgia,serif;box-shadow:0 2px 7px #000a;pointer-events:none}
+#choices [data-pick]:not(.card){padding-right:55px}
+#choice-progress{font:20px TavernScript,'KaiTi',serif;color:#e4c885;margin-bottom:10px}
+.revealed-cards{display:flex;justify-content:center;flex-wrap:wrap;gap:24px 20px;margin:24px 6px}
+.revealed-card{width:155px;min-width:0;text-align:center}
+.revealed-card .card{width:100%}
+.revealed-card p{font:20px/1.4 TavernScript,'KaiTi',serif;color:#ecd6a4;margin:8px 0 4px;overflow-wrap:anywhere}
+.revealed-card small{color:#b8ac8f}
+#confirm-reveal{display:block;min-width:180px;margin:22px auto 0}
+@media(max-width:620px){.revealed-card{width:130px}.revealed-cards{gap:20px 12px}.revealed-card p{font-size:18px}.choice-check{right:5px;top:5px}}

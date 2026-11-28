@@ -1,0 +1,10 @@
+.effect-keyword[data-keyword]{cursor:help;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:#c5a76666;text-underline-offset:4px}
+.effect-keyword[data-keyword]:hover,.effect-keyword[data-keyword]:focus-visible{color:#ffe7a7;text-decoration-color:#f2ce80;outline:0}
+.card-keywords .effect-keyword{font:inherit;color:inherit;line-height:inherit;letter-spacing:inherit}
+#keyword-tooltip{position:fixed;z-index:10000;width:max-content;max-width:min(355px,calc(100vw - 24px));padding:15px 18px 17px;color:#eddfbc;background:linear-gradient(130deg,#2d3b2f,#14251c);border:1px solid #c4a36a;border-radius:2px;box-shadow:inset 0 0 0 3px #1a231a,inset 0 0 0 4px #a68a4b44,0 8px 32px #000a;pointer-events:none;text-align:left;letter-spacing:0}
+#keyword-tooltip[hidden]{display:none!important}
+#keyword-tooltip strong{display:block;font:24px/1.2 TavernScript,'KaiTi',serif;color:#f1d496;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid #b79c5d4a}
+#keyword-tooltip p{margin:0;font:14px/1.8 'Microsoft YaHei',sans-serif;white-space:pre-wrap}
+.toolbar #filter-effect{min-width:145px;max-width:190px}.toolbar .filter-reset{padding:9px 12px;font-size:17px;white-space:nowrap}
+@media(max-width:850px){.toolbar input{flex-basis:100%;max-width:none}.toolbar select{flex:1;min-width:120px}.toolbar #filter-effect{max-width:none;min-width:120px}}
+@media(max-width:620px){.toolbar select{min-width:40%;max-width:none}.toolbar .filter-reset{width:100%}#keyword-tooltip{max-width:calc(100vw - 24px);padding:12px 15px}#keyword-tooltip p{font-size:13px}}
